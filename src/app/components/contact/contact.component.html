@@ -1,0 +1,88 @@
+<section id="contact" class="contact noise-bg">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Get In Touch</div>
+            <h2 class="section-title">Let's <span>Work Together</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Have a project in mind? I'd love to hear about it. Send me a message and let's
+                build something great.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Left Info -->
+            <div class="contact-info">
+                <div class="info-card card">
+                    <h3>Available for opportunities</h3>
+                    <p>I'm currently open to freelance projects, full-time roles, and technical consulting engagements.
+                    </p>
+
+                    <div class="response-time">
+                        <span class="dot-green"></span>
+                        Usually responds within 24 hours
+                    </div>
+                </div>
+
+                <div class="socials-list">
+                    <a *ngFor="let s of socials" [href]="s.url" target="_blank" class="social-row card">
+                        <span class="social-lbl-icon">{{ s.icon }}</span>
+                        <div>
+                            <p class="social-name">{{ s.name }}</p>
+                            <p class="social-handle">{{ s.handle }}</p>
+                        </div>
+
+                    </a>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="contact-form-wrap">
+                <div class="success-msg card" *ngIf="success">
+                    <span class="success-icon">🎉</span>
+                    <h3>Message Sent!</h3>
+                    <p>Thanks for reaching out! I'll get back to you soon.</p>
+                    <button class="btn btn-primary" (click)="success = false">Send Another</button>
+                </div>
+
+                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" *ngIf="!success" class="contact-form card">
+                    <div class="form-row">
+                        <div class="form-group" [class.error]="submitted && f['name'].errors">
+                            <label for="name">Name *</label>
+                            <input id="name" type="text" formControlName="name" placeholder="John Doe" />
+                            <span class="error-msg" *ngIf="submitted && f['name'].errors?.['required']">Name is
+                                required</span>
+                            <span class="error-msg" *ngIf="submitted && f['name'].errors?.['minlength']">Min 2
+                                characters</span>
+                        </div>
+                        <div class="form-group" [class.error]="submitted && f['email'].errors">
+                            <label for="email">Email *</label>
+                            <input id="email" type="email" formControlName="email" placeholder="john@example.com" />
+                            <span class="error-msg" *ngIf="submitted && f['email'].errors?.['required']">Email is
+                                required</span>
+                            <span class="error-msg" *ngIf="submitted && f['email'].errors?.['email']">Invalid
+                                email</span>
+                        </div>
+                    </div>
+                    <div class="form-group" [class.error]="submitted && f['subject'].errors">
+                        <label for="subject">Subject *</label>
+                        <input id="subject" type="text" formControlName="subject" placeholder="Project inquiry..." />
+                        <span class="error-msg" *ngIf="submitted && f['subject'].errors?.['required']">Subject is
+                            required</span>
+                    </div>
+                    <div class="form-group" [class.error]="submitted && f['message'].errors">
+                        <label for="message">Message *</label>
+                        <textarea id="message" rows="5" formControlName="message"
+                            placeholder="Tell me about your project..."></textarea>
+                        <span class="error-msg" *ngIf="submitted && f['message'].errors?.['required']">Message is
+                            required</span>
+                        <span class="error-msg" *ngIf="submitted && f['message'].errors?.['minlength']">Min 20
+                            characters</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn" [class.loading]="sending">
+                        <span *ngIf="!sending">Send Message ✉️</span>
+                        <span *ngIf="sending">Sending...</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

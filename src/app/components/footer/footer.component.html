@@ -1,0 +1,21 @@
+<footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container footer-inner">
+        <div class="footer-top">
+            <a class="footer-logo" (click)="scrollTo('#home')">
+                <!-- <span class="logo-bracket">&lt;</span> -->
+                <span>Ramesh Pikkili </span>
+                <!-- <span class="logo-bracket">/&gt;</span> -->
+            </a>
+            <p class="footer-tagline">Building the web, one commit at a time give a chance.</p>
+            <nav class="footer-nav">
+                <a *ngFor="let link of links" (click)="scrollTo(link.href)">{{ link.label }}</a>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© {{ year }} Pikkili Ramesh Crafted with ❤️ using Angular.</p>
+            <button class="back-top-btn" (click)="scrollToTop()" title="Back to top">↑</button>
+        </div>
+    </div>
+</footer>

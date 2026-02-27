@@ -1,0 +1,83 @@
+<section id="home" class="hero">
+    <!-- Animated background orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <!-- Grid overlay -->
+    <div class="grid-bg"></div>
+
+    <div class="container hero-content">
+        <div class="hero-text">
+            <div class="hero-greeting">
+                <span class="greeting-dot"></span>
+                Hey there 👋, I'm
+            </div>
+
+            <h1 class="hero-name">
+                <span style="color: red;">R</span>AMESH<br />
+                <span class="name-highlight">PIKKILI</span>
+            </h1>
+
+            <div class="hero-role">
+                <span class="role-prefix">==> </span>
+                <span class="typewriter">{{ currentRole }}</span>
+                <span class="cursor">|</span>
+            </div>
+
+            <p class="hero-desc">
+                I am a passionate Java Full Stack Developer skilled in Angular, TypeScript, Spring Boot, and MySQL, with
+                hands-on experience building scalable REST APIs and responsive web applications.
+            </p>
+
+            <div class="hero-actions">
+                <button class="btn btn-primary" (click)="scrollTo('#projects')">
+                    <span>View Projects</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+                <button class="btn btn-outline" (click)="scrollTo('#contact')">
+                    Let's Talk
+                </button>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num">1+</span>
+                    <span class="stat-label">Years Exp</span>
+                </div>
+                <div class="stat-sep"></div>
+                <div class="stat">
+                    <span class="stat-num">5+</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="avatar-ring">
+                <div class="avatar-inner">
+                    <div class="avatar-emoji">👨‍💻</div>
+                </div>
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+            </div>
+
+            <!-- Floating tech chips -->
+            <div class="tech-chips">
+                <div class="chip chip-1 animate-float" *ngFor="let t of techStack; let i = index"
+                    [style.animation-delay]="(i * 0.4) + 's'">
+                    <span>{{ t.icon }}</span>
+                    <span>{{ t.name }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="scroll-indicator" (click)="scrollTo('#about')">
+        <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll down</span>
+    </div> -->
+</section>

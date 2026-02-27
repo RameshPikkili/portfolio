@@ -1,0 +1,77 @@
+<section id="about" class="about noise-bg">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Who I Am</div>
+            <h2 class="section-title">About <span>Me</span></h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="about-grid">
+            <!-- Avatar / Photo Card -->
+            <div class="about-photo-col">
+                <div class="photo-card">
+                    <div class="photo-frame">
+                        <div class="photo-placeholder">
+                            <span class="photo-emoji">👨‍💻</span>
+                        </div>
+                        <div class="photo-badge">
+                            <span class="badge-dot"></span> Available for Work
+                        </div>
+                    </div>
+                    <div class="photo-socials">
+                        <a href="https://github.com" target="_blank" class="social-icon">🐙</a>
+                        <a href="https://linkedin.com" target="_blank" class="social-icon">💼</a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon">🐦</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="about-text-col">
+                <h3 class="about-heading">
+                    I build things for the <span class="text-gradient">web</span> — and love every bit of it.
+                </h3>
+
+                <p class="about-para">
+                    I'm <strong>Ramesh Pikkili</strong>,
+                    I am a passionate Full Stack Java Developer with hands-on experience in building scalable web
+                    applications using <span class="text-gradient">Angular, TypeScript, Spring Boot, and MySQL</span> .
+                    I enjoy developing end-to-end
+                    applications with clean architecture and best coding practices.
+
+
+                </p>
+
+                <p class="about-para">
+                    I have worked on real-time backend development using <strong><span
+                            style="color: rgb(30, 244, 6);">Spring
+                            Boot, JPA,
+                            Hibernate, REST APIs,</span> </strong>and
+                    Microservices concepts including service communication and layered architecture. On the frontend, I
+                    build responsive and dynamic user interfaces using Angular with strong knowledge of components,
+                    services, routing, RxJS, and TypeScript fundamentals.
+                </p>
+
+                <div class="interests">
+                    <p class="interests-label">Outside of code, I enjoy:</p>
+                    <div class="interest-chips">
+                        <span class="badge" *ngFor="let i of interests">{{ i }}</span>
+                    </div>
+                </div>
+
+                <div class="about-actions">
+                    <a href="assets/resume.pdf" download class="btn btn-primary">Download Resume ↓</a>
+                    <a href="mailto:rameshrunvin24@gmail.com" class="btn btn-outline">Say Hello 👋</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card" *ngFor="let s of stats">
+                <span class="stat-value">{{ s.value }}</span>
+                <span class="stat-label">{{ s.label }}</span>
+            </div>
+        </div>
+    </div>
+</section>

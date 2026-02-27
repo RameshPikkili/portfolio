@@ -1,0 +1,35 @@
+<section id="skills" class="skills">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">What I Know</div>
+            <h2 class="section-title">My <span>Skills</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">A curated set of technologies I use daily to build great products.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-bar">
+            <button *ngFor="let tab of tabs" class="tab-btn" [class.active]="activeTab === tab.key"
+                (click)="setTab(tab.key)">
+                {{ tab.label }}
+            </button>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid">
+            <div class="skill-item" *ngFor="let skill of currentSkills; let i = index"
+                [style.animation-delay]="(i * 0.07) + 's'">
+                <div class="skill-header">
+                    <div class="skill-name-row">
+                        <span class="skill-icon">{{ skill.icon }}</span>
+                        <span class="skill-name">{{ skill.name }}</span>
+                    </div>
+                    <span class="skill-pct">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" [style.width]="skill.level + '%'"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

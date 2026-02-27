@@ -1,0 +1,105 @@
+<section id="projects" class="projects noise-bg">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">What I've Built</div>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">A selection of projects I'm proud of — from full-stack apps to open-source
+                libraries.</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button *ngFor="let f of filters" class="filter-btn" [class.active]="activeFilter === f.key"
+                (click)="setFilter(f.key)">
+                {{ f.label }}
+            </button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            <div class="project-card" *ngFor="let p of filtered" (click)="openModal(p)">
+                <div class="project-image">
+                    <div class="project-img-placeholder"
+                        [style.background]="'linear-gradient(135deg,' + getCategoryColor(p.category) + '22 0%,' + getCategoryColor(p.category) + '08 100%)'">
+                        <div class="project-icon">
+                            <span *ngIf="p.category === 'web'">🌐</span>
+                            <span *ngIf="p.category === 'mobile'">📱</span>
+                            <span *ngIf="p.category === 'api'">⚡</span>
+                            <span *ngIf="p.category === 'tool'">🔧</span>
+                        </div>
+                    </div>
+                    <div class="project-overlay">
+                        <span class="view-label">View Details →</span>
+                    </div>
+                    <div class="project-category-badge" [style.background]="getCategoryColor(p.category) + '33'"
+                        [style.color]="getCategoryColor(p.category)">
+                        {{ p.category | uppercase }}
+                    </div>
+                    <div class="featured-badge" *ngIf="p.featured">⭐ Featured</div>
+                </div>
+
+                <div class="project-body">
+                    <h3 class="project-title">{{ p.title }}</h3>
+                    <p class="project-desc">{{ p.shortDescription }}</p>
+
+                    <div class="project-tags">
+                        <span class="badge" *ngFor="let tag of p.tags.slice(0, 4)">{{ tag }}</span>
+                        <span class="badge more-badge" *ngIf="p.tags.length > 4">+{{ p.tags.length - 4 }}</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <span class="project-year">{{ p.year }}</span>
+                        <div class="project-links">
+                            <a *ngIf="p.githubUrl" [href]="p.githubUrl" target="_blank" class="proj-link"
+                                (click)="$event.stopPropagation()">🐙 Code</a>
+                            <a *ngIf="p.liveUrl" [href]="p.liveUrl" target="_blank" class="proj-link proj-link-live"
+                                (click)="$event.stopPropagation()">🚀 Live</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" *ngIf="selectedProject" (click)="closeModal()">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+            <button class="modal-close" (click)="closeModal()">✕</button>
+
+            <div class="modal-header">
+                <div class="modal-icon-wrap" [style.background]="getCategoryColor(selectedProject.category) + '22'">
+                    <span *ngIf="selectedProject.category === 'web'">🌐</span>
+                    <span *ngIf="selectedProject.category === 'mobile'">📱</span>
+                    <span *ngIf="selectedProject.category === 'api'">⚡</span>
+                    <span *ngIf="selectedProject.category === 'tool'">🔧</span>
+                </div>
+                <div>
+                    <span class="modal-cat" [style.color]="getCategoryColor(selectedProject.category)">{{
+                        selectedProject.category | uppercase }}</span>
+                    <h2 class="modal-title">{{ selectedProject.title }}</h2>
+                </div>
+            </div>
+
+            <p class="modal-desc">{{ selectedProject.description }}</p>
+
+            <div class="modal-highlights">
+                <h4>✨ Key Highlights</h4>
+                <ul>
+                    <li *ngFor="let h of selectedProject.highlights">{{ h }}</li>
+                </ul>
+            </div>
+
+            <div class="modal-tags">
+                <span class="badge" *ngFor="let tag of selectedProject.tags">{{ tag }}</span>
+            </div>
+
+            <div class="modal-actions">
+                <a *ngIf="selectedProject.githubUrl" [href]="selectedProject.githubUrl" target="_blank"
+                    class="btn btn-ghost">🐙 View Code</a>
+                <a *ngIf="selectedProject.liveUrl" [href]="selectedProject.liveUrl" target="_blank"
+                    class="btn btn-primary">🚀 Live Demo</a>
+            </div>
+        </div>
+    </div>
+</section>
